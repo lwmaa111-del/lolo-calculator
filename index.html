@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- LOLO – The Sassy Calculator · Created by Ahlam · December 2026 -->
+<title>LOLO – THE SASSY CALCULATOR | Ahlam</title>
+<meta name="claude:search" content="آلة حاسبة ساخرة اسمها لولو بألوان فحمي وبنفسجي مطفي. فيها كل العمليات الأساسية والأس والنسبة المئوية والموجب والسالب والمسح، وسجل لآخر 20 عملية، وإفيهات مصرية ساخرة حسب العملية، مع أمزجة (رايقة ومتعصبة ورومانسية)، وأدوات للحياة اليومية مثل تقسيم الحساب والإكرامية والجمعية، وكارت نتيجة للمشاركة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#1c1b20;--panel:#26242d;--key:#34303e;--key2:#463d5c;--op:#6b4f8f;--mauve:#d6b9f0;--text:#ece6f4;--muted:#9a90ab;--eq:#b98be0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo","Segoe UI",Tahoma,sans-serif;display:flex;justify-content:center;min-height:100vh;padding:16px}
+.wrap{width:100%;max-width:400px}
+h1{margin:4px 0 2px;text-align:center;font-size:1.25rem;letter-spacing:.06em;color:var(--mauve);direction:ltr}
+.sub{text-align:center;color:var(--muted);font-size:.78rem;margin-bottom:10px;direction:ltr}
+.calc{background:var(--panel);border-radius:24px;padding:14px;box-shadow:0 10px 30px #0008;border:1px solid #3a3446}
+.bubble{min-height:44px;background:#312b3f;border:1px solid var(--op);color:var(--mauve);border-radius:14px;padding:8px 12px;font-size:.92rem;line-height:1.5;margin-bottom:10px}
+.screen{direction:ltr;background:#15141a;border-radius:16px;padding:10px 14px;text-align:right;margin-bottom:12px;border:1px solid #3a3446}
+.expr{min-height:20px;color:var(--muted);font-size:.9rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.val{font-size:3rem;font-weight:700;color:var(--mauve);overflow:hidden;white-space:nowrap;line-height:1.2}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;direction:ltr}
+button{font:inherit;font-size:1.3rem;border:0;border-radius:14px;padding:14px 0;background:var(--key);color:var(--text);cursor:pointer;transition:transform .08s,filter .15s}
+button:active{transform:scale(.94)}button:hover{filter:brightness(1.15)}
+button:focus-visible{outline:2px solid var(--mauve);outline-offset:2px}
+.f{background:var(--key2);color:var(--mauve)}.o{background:var(--op);color:#fff}.e{background:var(--eq);color:#241a33;font-weight:700}.c{background:#5a3a52;color:#ffd3e6}
+.tools{display:flex;gap:8px;margin-top:12px}
+.tools button{flex:1;font-size:.9rem;padding:10px 0;background:#2f2b3a;color:var(--mauve)}
+.hist{margin-top:12px;background:#201e27;border-radius:16px;padding:10px 12px;max-height:230px;overflow-y:auto;direction:ltr;display:none}
+.hist.show{display:block}
+.hist h2{margin:0 0 6px;font-size:.85rem;color:var(--muted);direction:rtl}
+.hist div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #332f3d;font-size:.88rem}
+.hist span:first-child{color:var(--muted)}.hist span:last-child{color:var(--mauve);font-weight:700}
+.empty{color:var(--muted);font-size:.85rem;direction:rtl}
+:root[data-mood="angry"]{--bg:#201717;--op:#a04545;--eq:#e87878;--mauve:#f4b4b4;--key2:#5c3636;--panel:#2d2323}
+:root[data-mood="love"]{--bg:#1f1720;--op:#a0507f;--eq:#f0a0c8;--mauve:#f8c8e0;--key2:#5a3a50;--panel:#2c2230}
+.moods{display:flex;gap:6px;margin-bottom:10px}
+.moods button,.tabs button{flex:1;font-size:.8rem;padding:7px 0;background:#2f2b3a;color:var(--muted);border-radius:10px}
+.moods .on,.tabs .on{background:var(--op);color:#fff}
+.panel{display:none;margin-top:12px;background:#201e27;border-radius:16px;padding:12px}.panel.show{display:block}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.panel label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px}
+.panel input{width:100%;font:inherit;font-size:1.1rem;padding:8px 10px;border-radius:10px;border:1px solid var(--op);background:#15141a;color:var(--text);direction:ltr}
+.tres{margin-top:10px;color:var(--mauve);font-size:.95rem;line-height:1.6}
+.spv img{width:100%;border-radius:12px}.spv p{color:var(--muted);font-size:.78rem;margin:6px 0 0;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>LOLO – THE SASSY CALCULATOR</h1>
+<div class="sub">Made by Ahlam 💜</div>
+<div class="calc">
+<div class="moods" id="moods"><button data-m="chill" class="on">😌 رايقة</button><button data-m="angry">😤 متعصبة</button><button data-m="love">💕 رومانسية</button></div>
+<div class="bubble" id="msg" aria-live="polite">أهلاً! وريني شطارتك 😏</div>
+<div class="screen"><div class="expr" id="expr"></div><div class="val" id="val">0</div></div>
+<div class="keys" id="keys"></div>
+<div class="tools"><button id="rnd">🎲 إفيه عشوائي</button><button id="hbtn">📜 السجل</button><button id="hclr">🗑 مسح السجل</button></div>
+<div class="tools"><button id="tbtn">🧰 أدوات الحياة</button><button id="sbtn">📤 شاركي</button></div>
+<div class="panel" id="tpanel"><div class="tabs" id="tabs"><button data-t="split" class="on">تقسيم الحساب</button><button data-t="tip">إكرامية</button><button data-t="gam">جمعية</button></div><label id="tlab" for="tin">عدد الأشخاص</label><input id="tin" type="number" inputmode="decimal" value="4" min="1"><div class="tres" id="tres"></div></div>
+<div class="panel spv" id="spv"></div>
+<div class="hist" id="hist"></div>
+</div>
+</div>
+<script>
+const J={
+"+":["جمعت؟ ما أنا اللي بعمل الشغل وإنتي اللي بتاخدي الفخر 😌","واحد وواحد اتنين.. إنجاز تاريخي والله 👏","جمع؟ حتى الجمعية بتحسبها أحسن منك 😏","الرقم زاد.. زي الفواتير بالظبط 💸"],
+"-":["طرح؟ زي المرتب آخر الشهر.. بيقل 😭","اتطرح.. زي صبري معاكي 🙃","ناقص؟ أكيد زي الإنترنت وقت الامتحانات 📉","طرحنا والله.. بس الذكريات فاضلة 🥲"],
+"*":["ضرب؟ إهدي، أنا آلة مش ملاكمة 🥊","مضروب في.. ده حتى الرقم اتخض 😳","الضرب بيسرّع الحساب.. زي الكف بالظبط 😂","ضربنا الأرقام ومحدش اشتكى 😎"],
+"/":["قسمة؟ يا ريت العيشة كمان تتقسم بالعدل 🍰","قسمنا الرقم.. زي ما العيلة بتقسم الميراث 😅","القسمة نصيب.. وأنا نصيبي أستحمل 🙄","واحد على اتنين.. عشان نبقى متواضعين 🍕"],
+"%":["نسبة مئوية؟ ده حتى الخصومات بتضحك علينا 🏷️","في المية؟ ده أنا مش واثقة في الـ100 أصلاً 😏","نسبة؟ إنتي ناوية على تخفيضات ولا إيه؟ 🛍️","الخصم 50% وتلاقي السعر زاد قبلها 🤡"],
+"^":["أس؟ ده إنتي طموحة قوي 🚀","الرقم ده بيكبر زي ما ثقتك بنفسك 📈","أس وطاقة.. وأنا اللي بدفع الفاتورة ⚡"],
+"neg":["قلبنا العلامة.. زي مزاجي بعد الساعة 12 🌗","موجب ولا سالب؟ اتفقي مع نفسك الأول 🙃"],
+"clr":["مسحنا كل حاجة.. يا ريت الحياة كده 🧹","تمام، بدأنا من الصفر.. زي أول يوم دايت 🥗"],
+"err":["القسمة على صفر؟ ده حتى أنا مش بعمل المستحيل 🤯","صفر؟ هتقسمي على الفراغ؟ بالراحة شوية 😵"]
+};
+const R=["أنا آلة حاسبة بس مش غبية 😏","حسابك دقيق.. على غير العادة 👀","هو إنتي بتحسبي ولا بتألفي؟ 🤔","لو غلطتي مش هقول لحد.. أو هقول 🤫","الرياضيات مش صعبة، إنتي بس مش بتحبيها 😌","أنا بشتغل ببلاش، فاحترمي مشاعري 💜","كل ده عشان تعرفي الباقي؟ ماشي 🙄","رقم جامد.. بس مش زي جمالي ✨","اشربي مياه بدل ما تحسبي السعرات 💧","لو الرقم طلع غلط، اللوم على الكيبورد ⌨️"];
+const pick=a=>{if(mood!="chill"){for(const k in J)if(J[k]===a&&MJ[mood][k]){a=MJ[mood][k];break}if(a===R)a=MR[mood]}return a[Math.floor(Math.random()*a.length)]};
+const say=t=>document.getElementById("msg").textContent=t;
+const S={cur:"0",prev:null,op:null,fresh:false,hist:[]};
+const sym={"+":"+","-":"−","*":"×","/":"÷","^":"^"};
+const el={v:val,e:expr};
+function fmt(n){if(!isFinite(n))return"خطأ";let s=String(parseFloat(n.toPrecision(12)));return s}
+function show(){let t=S.cur;el.v.textContent=t;const l=t.length;el.v.style.fontSize=l>14?"1.5rem":l>10?"2rem":l>7?"2.5rem":"3rem";
+el.e.textContent=S.op?fmt(+S.prev)+" "+sym[S.op]:""}
+function calc(a,b,o){return o=="+"?a+b:o=="-"?a-b:o=="*"?a*b:o=="/"?a/b:Math.pow(a,b)}
+function digit(d){if(S.fresh||S.cur=="0"&&d!="."){S.cur=d=="."?"0.":d;S.fresh=false}else if(d=="."){if(!S.cur.includes("."))S.cur+="."}else if(S.cur.length<15)S.cur+=d;show()}
+function save(a,o,b,r){S.hist.unshift({e:fmt(a)+" "+sym[o]+" "+fmt(b),r:fmt(r)});S.hist=S.hist.slice(0,20);try{localStorage.setItem("lolo",JSON.stringify(S.hist))}catch(x){}drawHist()}
+function equals(quiet){if(!S.op)return null;const a=+S.prev,b=+S.cur,o=S.op;
+if(o=="/"&&b===0){S.cur="0";S.prev=null;S.op=null;S.fresh=true;show();say(pick(J.err));return"err"}
+const r=calc(a,b,o);S.cur=fmt(r);S.prev=null;S.op=null;S.fresh=true;save(a,o,b,r);show();
+if(!quiet)say(Math.random()<.3?pick(R):pick(J[o]));return o}
+function oper(o){if(S.op&&!S.fresh){if(equals(true)=="err")return}S.prev=S.cur;S.op=o;S.fresh=true;show();say(Math.random()<.25?pick(R):pick(J[o]))}
+function percent(){const c=+S.cur;S.cur=fmt(S.op&&(S.op=="+"||S.op=="-")?+S.prev*c/100:c/100);S.fresh=false;show();say(pick(J["%"]))}
+function neg(){if(S.cur!="0"){S.cur=S.cur[0]=="-"?S.cur.slice(1):"-"+S.cur}show();say(pick(J.neg))}
+function clr(){S.cur="0";S.prev=null;S.op=null;S.fresh=false;show();say(pick(J.clr))}
+function back(){if(S.fresh)return;S.cur=S.cur.length>1&&!(S.cur.length==2&&S.cur[0]=="-")?S.cur.slice(0,-1):"0";show()}
+const layout=[["C","c",clr],["⌫","f",back],["%","f",percent],["÷","o",()=>oper("/")],
+["7"],["8"],["9"],["×","o",()=>oper("*")],
+["4"],["5"],["6"],["−","o",()=>oper("-")],
+["1"],["2"],["3"],["+","o",()=>oper("+")],
+["±","f",neg],["0"],[".","",()=>digit(".")],["=","e",()=>equals()],
+["xʸ","f",()=>oper("^")]];
+const K=document.getElementById("keys");
+layout.forEach(k=>{const b=document.createElement("button");b.textContent=k[0];b.className=k[1]||"";
+if(k[0]=="xʸ"){b.style.gridColumn="span 4"}
+b.onclick=k[2]||(()=>digit(k[0]));K.appendChild(b)});
+function drawHist(){const h=document.getElementById("hist");h.innerHTML="<h2>آخر 20 عملية</h2>";
+if(!S.hist.length){h.innerHTML+='<p class="empty">لسه مفيش حاجة.. اشتغلي يا شاطرة 😏</p>';return}
+S.hist.forEach(x=>{const d=document.createElement("div");d.innerHTML="<span></span><span></span>";d.children[0].textContent=x.e+" =";d.children[1].textContent=x.r;h.appendChild(d)})}
+try{const s=JSON.parse(localStorage.getItem("lolo")||"[]");if(Array.isArray(s))S.hist=s.slice(0,20)}catch(x){}
+drawHist();
+rnd.onclick=()=>say(pick(R));
+hbtn.onclick=()=>hist.classList.toggle("show");
+hclr.onclick=()=>{S.hist=[];try{localStorage.removeItem("lolo")}catch(x){}drawHist();say("مسحنا السجل.. كأن شيء لم يكن 🕵️")};
+document.addEventListener("keydown",e=>{const k=e.key;
+if(/^[0-9.]$/.test(k))digit(k);else if("+-*/^".includes(k))oper(k);else if(k=="Enter"||k=="=")equals();else if(k=="Backspace")back();else if(k=="Escape")clr();else if(k=="%")percent()});
+let mood="chill";
+const MJ={angry:{"+":["اجمعي وإنتي ساكتة! أنا مش ناقصة 😤","جمعت.. وإيه يعني؟ عاوزة تصفيق؟ 😒"],"-":["اتطرح! وصبري كمان اتطرح 😠","ناقص ناقص.. زي حظي معاكي 😤"],"*":["هضرب أي حد يغلط في الأرقام 👊","ضرب! وده مش مجاز 😡"],"/":["قسمة! خدي نصيبك وسكتي 😤","اتقسم.. زي أعصابي 🔥"],"%":["نسبة؟ ده أنا نسبة غضبي 100% 😡","في المية؟ وأنا في المية متعصبة 🔥"],"^":["أس؟! ده أنا بتعصب أُس عشرة 🌋"],"neg":["قلبتي العلامة؟ وأنا قلبت وشي 😒"],"clr":["مسحت كل حاجة.. وياريت أمسحك من دماغي 🧽"],"err":["قسمة على صفر؟! إنتي بتستفزيني؟ 😤"]},
+love:{"+":["جمعنا قلبين وكانت النتيجة حب 💕","واحد وواحد.. نصيبي ونصيبك 🥰"],"-":["طرح؟ بس عمري ما أطرحك من قلبي 💔","ناقص؟ ناقصني إنتي 🌹"],"*":["الحب بيتضاعف.. زي الأرقام 💞","ضرب؟ ده ضرب الحبيب زبيب 😘"],"/":["قسمة؟ بس قلبي مش بيتقسم غيرك 💖","هنقسمها بالنص.. زي الحب 🍫"],"%":["نسبة حبي ليكي 100% 💯😍","في المية؟ وأنا في المية بحبك 💗"],"^":["حبي ليكي أُس الأُس 💫"],"neg":["موجب أو سالب، إنتي دايماً موجبة 🥰"],"clr":["مسحنا الأرقام.. والحب لسه 💌"],"err":["حتى القسمة على صفر.. بسيطة معاكي 🌹"]}};
+const MR={angry:["ما تحسبي كويس بقى! 😤","أنا هادية.. بس بتتفوّر جوايا 🔥","شغلي مخك شوية! 🧠","متكلمنيش دلوقتي 😒"],love:["إنتي أحلى معادلة حليتها 💕","الأرقام حلوة.. بس إنتي أحلى 🥰","قلبي بيحسب ضحكتك 🌷","كل عملية بتفكرني بيكي 💞"]};
+moods.onclick=e=>{const m=e.target.dataset.m;if(!m)return;mood=m;document.documentElement.dataset.mood=m;[...moods.children].forEach(b=>b.classList.toggle("on",b.dataset.m==m));say({chill:"رايقة النهاردة.. ولا هتعدي 😌",angry:"أنا متعصبة، خدي بالك! 😤",love:"أهلاً يا قمر.. الجو رومانسي 💕"}[m])};
+const T={split:{l:"عدد الأشخاص",d:4},tip:{l:"نسبة الإكرامية %",d:10},gam:{l:"عدد أعضاء الجمعية",d:10}};let tool="split";
+function calcTool(q){const b=+S.cur,n=+tin.value;if(!(n>0)){tres.textContent="اكتبي رقم صح 😏";return}
+let t,j;if(tool=="split"){t="كل واحد يدفع "+fmt(b/n)+" (من "+fmt(b)+")";j="الحساب اتقسم.. وفيه واحد هيقول «أنا ماكلتش كتير» 😅"}
+else if(tool=="tip"){const x=b*n/100;t="الإكرامية "+fmt(x)+" · الإجمالي "+fmt(b+x);j="إكرامية؟ كرم حاتمي.. والجرسون بيبتسم 🤑"}
+else{t="قبضك "+fmt(b*n)+" (قسط "+fmt(b)+" × "+n+" شهر)";j="الجمعية دي أكبر بنك في مصر 🏦"}
+tres.textContent=t;if(!q)say(j)}
+tbtn.onclick=()=>{tpanel.classList.toggle("show");calcTool(true)};
+tabs.onclick=e=>{const t=e.target.dataset.t;if(!t)return;tool=t;[...tabs.children].forEach(b=>b.classList.toggle("on",b.dataset.t==t));tin.value=T[t].d;tlab.textContent=T[t].l;calcTool()};
+tin.oninput=()=>calcTool(true);
+const _show=show;show=()=>{_show();if(tpanel.classList.contains("show"))calcTool(true)};
+sbtn.onclick=()=>{const h=S.hist[0],css=getComputedStyle(document.documentElement),m=css.getPropertyValue("--mauve").trim(),o=css.getPropertyValue("--op").trim(),bg=css.getPropertyValue("--bg").trim();
+const c=document.createElement("canvas");c.width=720;c.height=420;const x=c.getContext("2d");
+x.fillStyle=bg;x.fillRect(0,0,720,420);x.strokeStyle=o;x.lineWidth=6;x.strokeRect(12,12,696,396);x.textAlign="center";
+x.direction="ltr";x.fillStyle=m;x.font="bold 28px Cairo,Tahoma,sans-serif";x.fillText("LOLO – THE SASSY CALCULATOR",360,70);
+x.fillStyle="#9a90ab";x.font="30px Cairo,Tahoma,sans-serif";x.fillText(h?h.e+" =":"لسه ماحسبتش 😏",360,140);
+x.fillStyle=m;x.font="bold 80px Cairo,Tahoma,sans-serif";x.fillText(h?h.r:S.cur,360,235);
+x.direction="rtl";x.fillStyle="#ece6f4";x.font="26px Cairo,Tahoma,sans-serif";
+let L=[],cur="";msg.textContent.split(" ").forEach(w=>{const t=cur?cur+" "+w:w;if(x.measureText(t).width>620&&cur){L.push(cur);cur=w}else cur=t});L.push(cur);
+L.slice(0,3).forEach((l,i)=>x.fillText(l,360,305+i*38));x.direction="ltr";x.fillStyle="#9a90ab";x.font="20px Cairo,Tahoma,sans-serif";x.fillText("Made by Ahlam 💜",360,405);
+const u=c.toDataURL("image/png"),bs=atob(u.split(",")[1]),a=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)a[i]=bs.charCodeAt(i);
+spv.innerHTML="";const im=new Image();im.src=u;im.alt="كارت لولو";spv.appendChild(im);const p=document.createElement("p");p.textContent="اضغطي مطولاً على الصورة لحفظها أو مشاركتها";spv.appendChild(p);spv.classList.add("show");
+try{const f=new File([a],"lolo.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:"LOLO 😏"}).catch(()=>{})}catch(e){}};
+show();
+</script>
+</body>
+</html>
